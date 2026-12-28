@@ -6,7 +6,7 @@
 
 Windows x64 · Two Point Museum 13.0.253786 · Requires the Funfair DLC and [TPM Mod Loader](https://github.com/SeanB-Mod/TPM-Mod-Loader).
 
-The Windows DLL in Mods/ is v1.1.11. The source/ directory contains the v1.1.5 baseline. The [December patch tools](build-tools/) require the corresponding earlier DLLs and game binaries. See the [release history](CHANGELOG.md) and [source availability](docs/releases/v1.1.11/README.md).
+The Windows DLL in Mods/ is v1.1.11. The source/ directory contains the v1.1.5 baseline. The [release build script](build-tools/coaster-queue-fix/build_release.py) reproduces v1.1.11 from the November AutoFinish DLL and the matching game assembly. See the [release history](CHANGELOG.md) and [build instructions](docs/releases/v1.1.11/README.md).
 
 ## Performance observed with v1.1.5
 
@@ -49,7 +49,7 @@ Steam Workshop subscribers should update via the existing Workshop item instead 
 
 ## Building from source
 
-Use [source/build.cmd](source/build.cmd) with clang-cl and lld-link to build the v1.1.5 source baseline. For v1.1.11, use the supplied DLL and check its SHA-256 against [SHA256SUMS.txt](SHA256SUMS.txt). The combined build passed Build and Save Template in game before the five log strings were updated for release. [Earlier validation](RELEASE_VALIDATION.json) covers v1.1.5.
+Use [source/build.cmd](source/build.cmd) with clang-cl and lld-link to build the v1.1.5 source baseline. Follow the [v1.1.11 build instructions](docs/releases/v1.1.11/README.md) to apply the December patches and verify the result against [SHA256SUMS.txt](SHA256SUMS.txt). The combined build passed Build and Save Template in game before the five log strings were updated for release. [Earlier validation](RELEASE_VALIDATION.json) covers v1.1.5.
 
 ## Project status and licensing
 
