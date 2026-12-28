@@ -2,13 +2,13 @@
 
 **Save, rebuild and share rollercoasters in Two Point Museum.**
 
-Current version: **1.1.5** · Platform: **Windows x64** · Requires the rollercoaster/Funfair DLC and the native [TPM Mod Loader](https://github.com/SeanB-Mod/TPM-Mod-Loader).
+[Download v1.1.11](https://github.com/SeanB-Mod/Coaster-Manager/releases/tag/v1.1.11) · [Release notes](RELEASE_NOTES.md)
 
-This repository contains the full v1.1.5 source, build scripts, tests, documentation and the Windows DLL from the game-tested v1.1.5 candidate. The binary was not rebuilt or modified for this GitHub package.
+Windows x64 · Two Point Museum 13.0.253786 · Requires the Funfair DLC and [TPM Mod Loader](https://github.com/SeanB-Mod/TPM-Mod-Loader).
 
-This update improves idle performance and reduces repeated coaster-browser refresh work. It retains Save Template, local library, template building, price accounting, Steam Workshop publishing, and placed-coaster statistics.
+The Windows DLL in Mods/ is v1.1.11. The source/ directory contains the v1.1.5 baseline. The [December patch tools](build-tools/) require the corresponding earlier DLLs and game binaries. See the [release history](CHANGELOG.md) and [source availability](docs/releases/v1.1.11/README.md).
 
-## Performance observed in the user's game
+## Performance observed with v1.1.5
 
 | Condition | Observed FPS |
 |---|---:|
@@ -31,11 +31,11 @@ FPS depends on the scene, hardware and other loaded mods; measurements are not a
 ## Compatibility and caveats
 
 - Two Point Museum for Windows x64, with rollercoaster/Funfair DLC and a working native DLL mod loader.
-- Game build guarded against the supplied November 2026 Windows game binaries. Changed game code may cause features to fail closed until revalidated; don't bypass checks.
+- The release includes compatibility checks for the December public Windows build. Changed game code may cause features to fail closed until revalidated; don't bypass checks.
 - This is a **native DLL mod**, not a standalone BepInEx managed plugin.
 - Some template placements were safely rejected by orientation-validation guards in the development logs. No guard was weakened for this release.
 - One-off opening/rendering work can still cause short hitches; the refresh cache is not a complete removal of first-time UI costs.
-- Debug/performance logs remain enabled, with an 8 MiB logging budget and rotation. They were **not stripped** so the DLL remains byte-for-byte the tested binary. They may be reduced in a separately tested future version.
+- Debug/performance logs remain enabled, with an 8 MiB logging budget and rotation. The release identifies itself as v1.1.11 in the log. They may be reduced in a separately tested future version.
 - No Mac/Steam Deck native builds included in this release.
 
 ## Installation (Windows)
@@ -49,19 +49,8 @@ Steam Workshop subscribers should update via the existing Workshop item instead 
 
 ## Building from source
 
-`source/` contains the Windows native C implementation, included components and automated tests. Use [source/build.cmd](source/build.cmd) with `clang-cl` and `lld-link` available in your PATH (or [source/build.sh](source/build.sh) on a compatible environment). Output: `Mods/TPM-Coaster-Tools.dll`.
-
-The included DLL's SHA-256 is `2a9431c531bfa94ada28ea99cd7ece1f183322458c267f085aa0de1848e93a7a`. See [RELEASE_VALIDATION.json](RELEASE_VALIDATION.json) for the checks performed when the package was prepared.
-
-This repository intentionally contains no `winhttp.dll` or `loader.ini`. Do not upload the source archive to a Steam Workshop DLL entry; use the Workshop-specific package as described in [UPLOAD.md](UPLOAD.md).
-
-## Development/validation
-
-In-game: the user confirmed the Save Template button works, smoother refreshes, and the above FPS results; latest game log includes completed saves and validated template reconstruction. Offline: source reproduced the compiled DLL SHA-256, all 11 reviewed November method guards match, the BuildSpline guard matches, and component JSON / template total pricing / Workshop price tests pass. Windows-only UI automated tests have not been run in this Linux build environment.
-
-Developed with assistance from ChatGPT by OpenAI.
-
+Use [source/build.cmd](source/build.cmd) with clang-cl and lld-link to build the v1.1.5 source baseline. For v1.1.11, use the supplied DLL and check its SHA-256 against [SHA256SUMS.txt](SHA256SUMS.txt). The combined build passed Build and Save Template in game before the five log strings were updated for release. [Earlier validation](RELEASE_VALIDATION.json) covers v1.1.5.
 
 ## Project status and licensing
 
-Windows x64 v1.1.5 is the user-tested baseline. Native game updates may require compatibility review. No open-source licence was supplied with this package; a public repository alone does not grant reuse or redistribution permissions.
+Windows x64 v1.1.11 is the current release. Native game updates may require compatibility review. No open-source licence was supplied with this package; a public repository alone does not grant reuse or redistribution permissions.
